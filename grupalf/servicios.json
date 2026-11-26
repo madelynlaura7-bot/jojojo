@@ -1,0 +1,86 @@
+[
+  {
+    "id": 1,
+    "nombre": "Masaje Relajante con Piedras Calientes",
+    "categoria": "Masajes",
+    "precio": 180,
+    "cupos": 6,
+    "emoji": "🪨",
+    "duracion": "60 min",
+    "beneficios": "Alivia la tensión muscular profunda y equilibra la energía mediante piedras volcánicas tibias.",
+    "descripcion": "Terapia corporal completa con aceites esenciales cálidos y piedras volcánicas de basalto.",
+    "activo": true
+  },
+  {
+    "id": 2,
+    "nombre": "Masaje Descontracturante Profundo",
+    "categoria": "Masajes",
+    "precio": 160,
+    "cupos": 8,
+    "emoji": "💆‍♀️",
+    "duracion": "50 min",
+    "beneficios": "Libera nudos cervicales, dorsales y lumbares causados por el estrés diario.",
+    "descripcion": "Presión focalizada en espalda, cuello y hombros para recuperar movilidad y descanso.",
+    "activo": true
+  },
+  {
+    "id": 3,
+    "nombre": "Limpieza Facial Profunda e Hidratación",
+    "categoria": "Faciales",
+    "precio": 150,
+    "cupos": 7,
+    "emoji": "✨",
+    "duracion": "60 min",
+    "beneficios": "Elimina impurezas, cierra poros y devuelve luminosidad natural al rostro.",
+    "descripcion": "Incluye vapor de ozono, exfoliación enzimática, extracción suave y mascarilla calmante.",
+    "activo": true
+  },
+  {
+    "id": 4,
+    "nombre": "Tratamiento Facial Revitalizante Vitamina C",
+    "categoria": "Faciales",
+    "precio": 170,
+    "cupos": 5,
+    "emoji": "🍊",
+    "duracion": "45 min",
+    "beneficios": "Efecto antioxidante inmediato, unifica el tono y aporta firmeza a la piel.",
+    "descripcion": "Sérum concentrado de vitamina C pura con drenaje linfático facial.",
+    "activo": true
+  },
+  {
+    "id": 5,
+    "nombre": "Exfoliación Corporal y Envoltura de Chocolate",
+    "categoria": "Corporales",
+    "precio": 220,
+    "cupos": 4,
+    "emoji": "🍫",
+    "duracion": "75 min",
+    "beneficios": "Nutre intensamente la piel seca, estimula endorfinas y suaviza la textura corporal.",
+    "descripcion": "Exfoliación con sales minerales andinas seguida de envoltura tibia de cacao orgánico.",
+    "activo": true
+  },
+  {
+    "id": 6,
+    "nombre": "Ritual Andino Warmi (Aromaterapia + Hidroterapia)",
+    "categoria": "Rituales",
+    "precio": 290,
+    "cupos": 3,
+    "emoji": "🌿",
+    "duracion": "90 min",
+    "beneficios": "Desintoxicación integral del cuerpo y mente con hierbas medicinales del altiplano.",
+    "descripcion": "Baño herbal aromático, masaje cráneo-facial y envoltura térmica revitalizante.",
+    "activo": true
+  },
+  {
+    "id": 7,
+    "nombre": "Paquete Día de Spa Duo / Parejas",
+    "categoria": "Paquetes",
+    "precio": 450,
+    "cupos": 2,
+    "emoji": "🥂",
+    "duracion": "120 min",
+    "beneficios": "Experiencia compartida de relajación total en cabina doble privada con infusión andina.",
+    "descripcion": "Incluye 2 masajes relajantes, 2 limpiezas faciales exprés, aromaterapia y brindis herbal.",
+    "activo": true
+  }
+]

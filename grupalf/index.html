@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Spa Warmi – Bienestar &amp; Estética</title>
+  <meta name="description" content="Spa Warmi: tratamientos faciales, masajes relajantes y rituales andinos en La Paz, Bolivia.">
+
+  <!-- ===== PWA ===== -->
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#4A2545">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Spa Warmi">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%234A2545'/%3E%3Ctext x='256' y='330' font-size='240' font-family='Georgia,serif' font-weight='700' text-anchor='middle' fill='%23D4A373'%3EW%3C/text%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%234A2545'/%3E%3Ctext x='256' y='330' font-size='240' font-family='Georgia,serif' font-weight='700' text-anchor='middle' fill='%23D4A373'%3EW%3C/text%3E%3C/svg%3E">
+
+  <!-- ===== Estilos (CDN + propios) ===== -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+  <!-- ================= BARRA SUPERIOR ================= -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-logo" aria-hidden="true">W</span>
+      <div class="brand-text"><strong>SPA WARMI</strong><small>Bienestar &amp; Estética</small></div>
+    </div>
+    <div class="topbar-actions">
+      <span id="estadoRed" class="red-badge online" title="Estado de conexión">● En línea</span>
+      <button id="btnInstalar" type="button" class="btn-instalar" data-accion="instalar" hidden>📲 Instalar App</button>
+      <span id="userChip" class="user-chip" hidden></span>
+      <button id="btnLogout" type="button" class="btn-salir" data-accion="logout" hidden>Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ================= LOGIN ================= -->
+    <section id="vista-login" class="vista vista-login">
+      <div class="login-card">
+        <div class="login-logo" aria-hidden="true">W</div>
+        <h1>Bienvenido a Spa Warmi</h1>
+        <p class="login-sub">Armonía, relajación y estética integral en La Paz</p>
+
+        <form id="formLogin" novalidate>
+          <label for="loginEmail" class="form-label">Correo electrónico</label>
+          <input id="loginEmail" type="email" class="form-control" autocomplete="username" required placeholder="cliente@spawarmi.bo">
+          <label for="loginPass" class="form-label mt-2">Contraseña</label>
+          <input id="loginPass" type="password" class="form-control" autocomplete="current-password" required placeholder="••••••••">
+          <div id="loginError" class="login-error" role="alert" hidden></div>
+          <button id="btnLogin" type="submit" class="btn-warmi w-100 mt-3">Ingresar</button>
+        </form>
+
+        <div class="login-demo">
+          <span>Acceso rápido (demostración)</span>
+          <div class="login-demo-btns">
+            <button type="button" class="btn-warmi-outline" data-accion="login-demo" data-email="cliente@spawarmi.bo" data-pass="cliente123">👤 Entrar como Cliente</button>
+            <button type="button" class="btn-warmi-outline" data-accion="login-demo" data-email="admin@spawarmi.bo" data-pass="admin123">🛠️ Entrar como Administrador</button>
+          </div>
+          <small id="modoDatos" class="modo-datos"></small>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VISTA CLIENTE (Sin Bitácora Visible) ================= -->
+    <section id="vista-cliente" class="vista" hidden>
+
+      <!-- Pestaña: Vitrina de Tratamientos -->
+      <div class="panel activo" id="tab-vitrina">
+        <div class="toolbar">
+          <div class="chips" role="group" aria-label="Filtrar por categoría">
+            <button type="button" class="chip activo" data-accion="filtro" data-cat="Todos">Todos</button>
+            <button type="button" class="chip" data-accion="filtro" data-cat="Masajes">Masajes</button>
+            <button type="button" class="chip" data-accion="filtro" data-cat="Faciales">Faciales</button>
+            <button type="button" class="chip" data-accion="filtro" data-cat="Corporales">Corporales</button>
+            <button type="button" class="chip" data-accion="filtro" data-cat="Rituales">Rituales</button>
+            <button type="button" class="chip" data-accion="filtro" data-cat="Paquetes">Paquetes</button>
+          </div>
+          <div class="toolbar-row">
+            <input id="buscador" type="search" class="form-control form-control-sm" placeholder="🔎 Buscar tratamiento..." aria-label="Buscar tratamiento">
+            <div class="precio-box">
+              <span id="precioLbl" class="precio-lbl">Bs 0 – Bs 0</span>
+              <div id="sliderPrecio" aria-label="Rango de precios"></div>
+            </div>
+            <span id="contador" class="contador" aria-live="polite"></span>
+          </div>
+        </div>
+        <div id="gridServicios" class="grid-servicios scroll-y"></div>
+      </div>
+
+      <!-- Pestaña: Reserva de Sesiones -->
+      <div class="panel" id="tab-reserva">
+        <div class="cot-layout scroll-y">
+          <div class="cot-col">
+            <h2 class="titulo-sec">🌸 Mis sesiones seleccionadas</h2>
+            <div id="listaCarrito"></div>
+            <div class="total-row"><span>Total estimado</span><strong id="carritoTotal">Bs 0</strong></div>
+            <button type="button" class="btn-link-warmi" data-accion="vaciar-carrito">Vaciar selección</button>
+          </div>
+
+          <form id="formReserva" class="cot-col" novalidate>
+            <h2 class="titulo-sec">📅 Agendar cita</h2>
+            <div class="mb-2">
+              <label for="pNombre" class="form-label">Nombre completo</label>
+              <input id="pNombre" class="form-control form-control-sm" required minlength="3" maxlength="80" autocomplete="name">
+              <div class="invalid-feedback">Ingresa tu nombre (mínimo 3 letras).</div>
+            </div>
+            <div class="mb-2">
+              <label for="pTelefono" class="form-label">Celular / WhatsApp</label>
+              <input id="pTelefono" class="form-control form-control-sm" required pattern="[0-9]{7,12}" inputmode="numeric" maxlength="12" placeholder="Ej: 70123456" autocomplete="tel">
+              <div class="invalid-feedback">Solo números (7 a 12 dígitos).</div>
+            </div>
+            <div class="mb-2">
+              <label for="pFechaTurno" class="form-label">Fecha y turno preferido</label>
+              <input id="pFechaTurno" class="form-control form-control-sm" required maxlength="80" placeholder="Ej: Sábado 15:30 / Turno Tarde">
+              <div class="invalid-feedback">Indica el día y horario deseado.</div>
+            </div>
+            <div class="mb-3">
+              <label for="pNotas" class="form-label">Notas de salud o preferencias</label>
+              <textarea id="pNotas" class="form-control form-control-sm" rows="2" maxlength="300" placeholder="Alergias, embarazo, presión de masaje deseada..."></textarea>
+            </div>
+            <button type="submit" class="btn-warmi w-100">Confirmar por WhatsApp y guardar</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Navegación Cliente -->
+      <nav class="warmi-nav" role="tablist" aria-label="Secciones del cliente">
+        <button type="button" class="activo" role="tab" aria-selected="true" data-accion="tab" data-vista="cliente" data-tab="vitrina"><span class="ico">🌿</span><span>Tratamientos</span></button>
+        <button type="button" role="tab" aria-selected="false" data-accion="tab" data-vista="cliente" data-tab="reserva"><span class="ico">📅</span><span>Mi Reserva</span><i class="badge-warmi" id="badgeCarrito" hidden>0</i></button>
+      </nav>
+    </section>
+
+    <!-- ================= VISTA ADMINISTRADOR ================= -->
+    <section id="vista-admin" class="vista" hidden>
+
+      <!-- Pestaña: CRUD Catálogo -->
+      <div class="panel activo" id="tab-catalogo">
+        <div class="admin-grid">
+          <div class="admin-col tabla-wrap">
+            <div id="avisoSembrar" class="aviso" hidden>
+              La tabla <code>servicios</code> de Supabase está vacía.
+              <button type="button" class="btn-mini" data-accion="sembrar">⬆ Sembrar desde servicios.json</button>
+            </div>
+            <table class="tabla-warmi">
+              <thead><tr><th>Tratamiento</th><th>Categoría</th><th>Precio (Bs)</th><th>Cupos</th><th>Estado</th><th></th></tr></thead>
+              <tbody id="tbodyServicios"></tbody>
+            </table>
+          </div>
+
+          <form id="formServicio" class="admin-col form-compacto" novalidate>
+            <h2 class="titulo-sec" id="formServicioTitulo">➕ Nuevo tratamiento</h2>
+            <input type="hidden" id="fId">
+            <div class="row g-2">
+              <div class="col-8"><label class="form-label" for="fNombre">Nombre</label>
+                <input id="fNombre" class="form-control form-control-sm" required minlength="3" maxlength="70">
+                <div class="invalid-feedback">Obligatorio.</div></div>
+              <div class="col-4"><label class="form-label" for="fEmoji">Ícono</label>
+                <input id="fEmoji" class="form-control form-control-sm" maxlength="4" value="🌸"></div>
+              <div class="col-6"><label class="form-label" for="fCategoria">Categoría</label>
+                <select id="fCategoria" class="form-select form-select-sm" required>
+                  <option>Masajes</option><option>Faciales</option><option>Corporales</option><option>Rituales</option><option>Paquetes</option>
+                </select></div>
+              <div class="col-3"><label class="form-label" for="fPrecio">Precio</label>
+                <input id="fPrecio" type="number" min="0" step="10" class="form-control form-control-sm" required>
+                <div class="invalid-feedback">≥ 0</div></div>
+              <div class="col-3"><label class="form-label" for="fCupos">Cupos</label>
+                <input id="fCupos" type="number" min="0" step="1" class="form-control form-control-sm" required value="5">
+                <div class="invalid-feedback">≥ 0</div></div>
+              <div class="col-12"><label class="form-label" for="fDuracion">Duración</label>
+                <input id="fDuracion" class="form-control form-control-sm" maxlength="40" placeholder="Ej: 60 min"></div>
+              <div class="col-12"><label class="form-label" for="fBeneficios">Beneficios principales</label>
+                <input id="fBeneficios" class="form-control form-control-sm" maxlength="140"></div>
+              <div class="col-12"><label class="form-label" for="fDescripcion">Descripción</label>
+                <textarea id="fDescripcion" class="form-control form-control-sm" rows="2" maxlength="250"></textarea></div>
+              <div class="col-12 form-check ms-1">
+                <input id="fActivo" type="checkbox" class="form-check-input" checked>
+                <label for="fActivo" class="form-check-label">Visible para clientes</label></div>
+            </div>
+            <div class="d-flex gap-2 mt-3">
+              <button type="submit" class="btn-warmi flex-fill">Guardar</button>
+              <button type="button" class="btn-warmi-outline" data-accion="nuevo-servicio">Limpiar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Pestaña: Reservas -->
+      <div class="panel" id="tab-reservas">
+        <div class="toolbar toolbar-simple">
+          <strong>Citas y reservas de clientes</strong>
+          <button type="button" class="btn-mini" data-accion="refrescar-reservas">↻ Actualizar</button>
+        </div>
+        <div class="tabla-wrap scroll-y">
+          <table class="tabla-warmi">
+            <thead><tr><th>#</th><th>Fecha Reg.</th><th>Cliente</th><th>Detalle &amp; Turno</th><th>Total</th><th>Estado</th><th></th></tr></thead>
+            <tbody id="tbodyReservas"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Pestaña: Auditoría -->
+      <div class="panel" id="tab-auditoria">
+        <div class="toolbar toolbar-simple">
+          <strong>Auditoría general (Límite 200 eventos · HH:MM:SS)</strong>
+          <button type="button" class="btn-mini" data-accion="refrescar-audit">↻ Actualizar</button>
+        </div>
+        <div class="tabla-wrap scroll-y">
+          <table class="tabla-warmi">
+            <thead><tr><th>Hora</th><th>Fecha</th><th>Usuario</th><th>Rol</th><th>Tipo</th><th>Acción</th></tr></thead>
+            <tbody id="tbodyAudit"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Bitácora de la página web (EXCLUSIVA DEL ADMINISTRADOR) -->
+      <section id="bitacora" class="bitacora collapsed" aria-label="Bitácora de la página web">
+        <div class="bitacora-head">
+          <button type="button" class="bitacora-toggle" data-accion="toggle-bitacora" aria-expanded="false">
+            <span>📋 Bitácora de la página web</span> <span class="badge-warmi static" id="bitacoraConteo">0</span>
+          </button>
+          <span id="bitacoraUltimo" class="bitacora-ultimo"></span>
+          <button type="button" class="btn-mini" data-accion="web-sim">🌐 Simular evento web</button>
+        </div>
+        <div class="bitacora-body">
+          <form id="formBitacoraWeb" class="web-log-form" autocomplete="off">
+            <input id="bitacoraWebInput" class="form-control form-control-sm" maxlength="140" placeholder="📝 Registrar nota operativa en la bitácora de la página web..." aria-label="Nota en bitácora">
+            <button type="submit" class="btn-mini">Registrar</button>
+          </form>
+          <ul id="bitacoraLista" class="bitacora-lista"></ul>
+        </div>
+      </section>
+
+      <!-- Navegación Admin -->
+      <nav class="warmi-nav" role="tablist" aria-label="Secciones del administrador">
+        <button type="button" class="activo" role="tab" aria-selected="true" data-accion="tab" data-vista="admin" data-tab="catalogo"><span class="ico">🌸</span><span>Catálogo</span></button>
+        <button type="button" role="tab" aria-selected="false" data-accion="tab" data-vista="admin" data-tab="reservas"><span class="ico">📅</span><span>Reservas</span><i class="badge-warmi" id="badgeReservas" hidden>0</i></button>
+        <button type="button" role="tab" aria-selected="false" data-accion="tab" data-vista="admin" data-tab="auditoria"><span class="ico">🕒</span><span>Auditoría</span></button>
+      </nav>
+    </section>
+  </main>
+
+  <!-- Contenedor del jQuery UI Dialog -->
+  <div id="dlgDetalle" style="display:none"></div>
+
+  <!-- Guía de instalación para iOS / Safari -->
+  <div class="modal fade" id="modalIOS" tabindex="-1" aria-labelledby="modalIOSLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalIOSLabel">📲 Instalar Spa Warmi en tu iPhone</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <ol class="mb-0">
+            <li>Abre esta página en <strong>Safari</strong>.</li>
+            <li>Toca el botón <strong>Compartir</strong> (cuadrado con flecha ⬆️).</li>
+            <li>Elige <strong>“Añadir a pantalla de inicio”</strong>.</li>
+            <li>Confirma con <strong>“Añadir”</strong>. ¡Listo!</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <!-- ===== Scripts ===== -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./script.js"></script>
+</body>
+</html>
