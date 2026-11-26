@@ -5,9 +5,9 @@
    ========================================================== */
 
 /* ---------- 1) CONFIGURACIÓN (EDITA ESTAS 3 LÍNEAS) ---------- */
-const SUPABASE_URL = "https://TU-PROYECTO.supabase.co";
-const SUPABASE_ANON_KEY = "TU_SUPABASE_ANON_KEY";
-const NUMERO_WHATSAPP_SPA = "591XXXXXXXX";
+const SUPABASE_URL = "https://heorqvjyzvkrqqfdovmc.supabase.co/";
+const SUPABASE_ANON_KEY = "sb_publishable_cbwrGbO72K3Au-AYvC9_Zg_I7pWxzzf";
+const NUMERO_WHATSAPP_SPA = "59172778863";
 
 /* ==========================================================
    SQL PARA SUPABASE (SQL Editor → pegar y ejecutar una vez)
