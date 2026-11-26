@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5A4978">
+<meta name="description" content="Rituales holísticos para un equilibrio real en Happy Warmi Spa. Masajes, faciales y experiencias zen.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Happy Warmi">
+<title>Happy Warmi Spa – Bienestar, Armonía & Rituales</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f3fb;--card:#fff;--ink:#2d2640;--mut:#6f6784;--pri:#5A4978;--acc:#c9a24b;--line:#e3dcee;--ok:#3f8f6b;--bad:#b4475a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#181424;--card:#241e35;--ink:#f1ecf9;--mut:#a79fbd;--pri:#a78bd6;--line:#3a3150}}
+:root[data-theme="dark"]{--bg:#181424;--card:#241e35;--ink:#f1ecf9;--mut:#a79fbd;--pri:#a78bd6;--line:#3a3150}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font:400 13px/1.35 Poppins,system-ui,sans-serif;display:grid;grid-template-rows:auto auto 1fr auto}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600}
+header{display:flex;align-items:center;gap:8px;padding:6px 12px;background:var(--card);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:6px;font:600 17px 'Cormorant Garamond',serif;color:var(--pri);white-space:nowrap}
+nav{display:flex;gap:2px;flex:1;justify-content:center;flex-wrap:wrap}
+nav button,.ib{background:none;border:0;color:var(--ink);padding:6px 10px;border-radius:99px;cursor:pointer;font:inherit}
+nav button.on{background:var(--pri);color:#fff}
+.ib{border:1px solid var(--line)}
+.btn{background:var(--pri);color:#fff;border:0;padding:8px 16px;border-radius:99px;cursor:pointer;font:500 13px Poppins,sans-serif}
+.btn.alt{background:none;color:var(--pri);border:1px solid var(--pri)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+#off{display:none;background:var(--acc);color:#2d2640;text-align:center;padding:3px;font-size:12px}
+main{position:relative;min-height:0}
+.view{position:absolute;inset:0;display:none;padding:12px 16px;overflow:hidden;flex-direction:column;gap:10px}
+.view.on{display:flex}
+.hero{flex:1;display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:center;min-height:0}
+.hero h1{font-size:clamp(34px,6vw,60px);color:var(--pri);line-height:1}
+.tag{color:var(--acc);letter-spacing:.14em;font-size:11px}
+.hero p{color:var(--mut);margin:8px 0 14px;max-width:46ch;font-size:14px}
+.art{height:100%;max-height:420px;border-radius:24px;background:linear-gradient(145deg,#5A4978,#a78bd6 60%,#c9a24b);display:grid;place-items:center;position:relative;overflow:hidden}
+.art q{color:#fff;font:italic 600 clamp(18px,2.6vw,28px) 'Cormorant Garamond',serif;text-align:center;padding:0 24px;quotes:none;position:relative}
+.art svg{position:absolute;opacity:.35}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;flex:1;min-height:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:6px;min-height:0}
+.card.pick{cursor:pointer}.card.sel{outline:2px solid var(--pri)}
+.ico{font-size:30px}
+.price{color:var(--acc);font-weight:500}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.head h2{font-size:24px;color:var(--pri)}.head small{color:var(--mut)}
+.steps{display:flex;gap:6px}.steps span{padding:3px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mut);font-size:12px}.steps .on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.step{display:none;flex:1;min-height:0;flex-direction:column;gap:8px}.step.on{display:flex}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.cal b{font-size:11px;color:var(--mut);font-weight:400}
+.cal button{aspect-ratio:1.5;max-height:34px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;cursor:pointer;font:inherit}
+.cal button.on{background:var(--pri);color:#fff}.cal button:disabled{opacity:.3;cursor:not-allowed}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:1;min-height:0}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;align-content:start}
+.slots button{padding:8px 0;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:inherit}
+.slots button.on{background:var(--pri);color:#fff}.slots button:disabled{text-decoration:line-through;opacity:.35;cursor:not-allowed}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;flex:1;min-height:0}
+.scroll{overflow:auto;min-height:0}
+input,select,textarea{width:100%;padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+label{font-size:12px;color:var(--mut);display:block;margin-top:5px}
+.err{color:var(--bad);font-size:11px;display:none}
+.msgs{flex:1;min-height:0;overflow:auto;background:var(--bg);border-radius:10px;padding:6px;font-size:12px}
+a{color:var(--pri)}
+footer{text-align:center;padding:5px;color:var(--mut);font-size:11px;border-top:1px solid var(--line);display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+dialog{border:0;border-radius:20px;background:var(--card);color:var(--ink);padding:18px;width:min(440px,94vw);max-height:92dvh;overflow:auto;margin:auto}
+dialog.wide{width:min(760px,96vw)}
+dialog::backdrop{background:#0008}
+dialog h3{font-size:24px;color:var(--pri);margin-bottom:6px}
+.code{font:600 24px 'Cormorant Garamond',serif;color:var(--acc);text-align:center;margin:8px 0}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left}
+.stat{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}.stat div{background:var(--bg);border-radius:10px;padding:6px;text-align:center}.stat b{display:block;font-size:18px;color:var(--pri)}
+#toast{position:fixed;left:50%;bottom:calc(36px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--pri);color:#fff;padding:8px 16px;border-radius:99px;display:none;z-index:9}
+@media(max-width:720px){
+ .hero,.two,.cols3{grid-template-columns:1fr}.hero .art{display:none}.grid4{grid-template-columns:1fr 1fr}
+ .cols3{overflow:auto}.logo span{display:none}nav button{padding:5px 7px;font-size:12px}
+ .view{padding:8px 10px}.card .ico{font-size:22px}.card p{font-size:12px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo"><svg width="26" height="26" viewBox="0 0 32 32"><path d="M16 16C10 4 2 6 4 14s9 4 12 2zm0 0c6-12 14-10 12-2s-9 4-12 2zm0 0c-5 2-9 8-5 11s6-4 5-11zm0 0c5 2 9 8 5 11s-6-4-5-11z" fill="#c9a24b"/></svg><span>Happy Warmi</span></div>
+ <nav id="nav">
+  <button data-v="inicio" class="on">Inicio</button><button data-v="exp">Experiencias</button><button data-v="reserva">Reserva tu cita</button><button data-v="cosas">Cosas del Spa</button><button data-v="espacio">Nuestro Espacio</button>
+ </nav>
+ <div class="row" style="flex-wrap:nowrap">
+  <button class="ib" id="bTheme" title="Modo oscuro">🌙</button><button class="ib" id="bSearch" title="Buscar">🔍</button><button class="ib" id="bMis">📋 Mis Citas</button><button class="ib" id="bAdmin">🔒 Admin</button>
+ </div>
+</header>
+<div id="off">Modo Offline activo: puedes consultar servicios y agendar citas; se guardan en tu dispositivo.</div>
+<main>
+ <section class="view on" id="inicio">
+  <div class="hero">
+   <div>
+    <div class="tag">HAPPY WARMI SPA · BIENESTAR · ARMONÍA · EQUILIBRIO</div>
+    <h1>Happy Warmi Spa</h1>
+    <p>Armonía, equilibrio y renovación en cada detalle. Cuidado holístico brindado con devoción por Maya, Rosa y Moy.</p>
+    <div class="row"><button class="btn" data-go="reserva">Reserva tu experiencia</button><button class="btn alt" data-go="exp">Ver Experiencias</button><button class="btn alt" id="bApp">Instalar App / Modo Offline</button></div>
+    <div class="row tag" style="margin-top:14px;font-size:13px">Relájate · Renueva · Equilibra</div>
+   </div>
+   <div class="art"><svg width="260" height="260" viewBox="0 0 32 32"><path d="M16 16C10 4 2 6 4 14s9 4 12 2zm0 0c6-12 14-10 12-2s-9 4-12 2zm0 0c-5 2-9 8-5 11s6-4 5-11zm0 0c5 2 9 8 5 11s-6-4-5-11z" fill="#fff"/></svg><q>“En Happy Warmi florece tu serenidad y paz interior”</q></div>
+  </div>
+ </section>
+
+ <section class="view" id="exp">
+  <div class="head"><h2>Nuestras Experiencias</h2><small>Rituales holísticos · Precios en Bolivianos (Bs)</small></div>
+  <div class="grid4" id="expGrid"></div>
+ </section>
+
+ <section class="view" id="reserva">
+  <div class="head"><h2>Reserva tu cita</h2><small>Capacidad máxima: 3 terapeutas (Maya, Rosa y Moy)</small></div>
+  <div class="steps" id="steps"><span class="on">1 Servicio</span><span>2 Grupo &amp; Personal</span><span>3 Fecha y Hora</span></div>
+  <div class="step on" id="s1"><b>1. Selecciona tu experiencia</b><div class="grid4" id="selSvc"></div></div>
+  <div class="step" id="s2">
+   <b>2. ¿Para cuántas personas es la cita?</b>
+   <div class="grid4" id="selN" style="flex:0;grid-template-columns:repeat(3,1fr)"></div>
+   <b>3. Terapeuta encargado(a)</b>
+   <div class="grid4" id="selT" style="flex:0;grid-template-columns:repeat(3,1fr)"></div>
+  </div>
+  <div class="step" id="s3">
+   <div class="two">
+    <div><div class="head"><b id="mes"></b><span class="row"><button class="ib" id="hoy">Hoy</button><button class="ib" id="pm">‹</button><button class="ib" id="nm">›</button></span></div><div class="cal" id="cal"></div></div>
+    <div><b>4. Horarios disponibles</b><div style="font-size:11px;color:var(--mut)" id="fecha">Elige una fecha</div><div class="slots" id="slots" style="margin-top:6px"></div></div>
+   </div>
+  </div>
+  <div class="row" style="justify-content:space-between"><button class="btn alt" id="back">← Atrás</button><button class="btn" id="next">Continuar</button></div>
+ </section>
+
+ <section class="view" id="cosas">
+  <div class="head"><h2>Cosas del Spa &amp; Comunidad</h2><a class="btn" href="https://wa.me/59178901234?text=Hola%20Happy%20Warmi%20Spa,%20deseo%20consultar%20sobre%20tratamientos" target="_blank" rel="noopener">💬 WhatsApp</a></div>
+  <div class="cols3">
+   <div class="card scroll"><h3>📱 Contacto</h3>
+    <p>🟢 <b>WhatsApp:</b> +591 789-01234</p><p>📞 <b>Fijo:</b> +591 (2) 245-8900</p><p>⏰ Lunes a Sábado 09:00–19:00</p><p>📍 Av. Arce #2519 esq. Montevideo, Sopocachi (La Paz – Bolivia)</p>
+    <h3 style="margin-top:6px">🌐 Redes</h3><div class="row"><a href="https://instagram.com" target="_blank" rel="noopener">📸 Instagram</a><a href="https://facebook.com" target="_blank" rel="noopener">📘 Facebook</a><a href="https://tiktok.com" target="_blank" rel="noopener">🎵 TikTok</a><a href="https://youtube.com" target="_blank" rel="noopener">▶️ YouTube</a></div>
+   </div>
+   <div class="card"><h3>🔴 En vivo: Aromaterapia y Cuidado Zen</h3>
+    <div class="row"><button class="ib" data-offer="Masaje (Bs 196)">💆 Bs 196</button><button class="ib" data-offer="Facial Glow (Bs 250)">✨ Bs 250</button><button class="ib" data-offer="Ritual Zen Dúo (Bs 720)">🧘 Bs 720</button><button class="ib" id="like">❤️ <span id="lk">0</span></button></div>
+    <div class="msgs" id="msgs"><i>🌸 Maya: “¡Bienvenidos al espacio de bienestar de Happy Warmi! ¿En qué podemos consentirte hoy?”</i></div>
+    <div class="row" style="flex-wrap:nowrap"><input id="chat" placeholder="Haz tu pregunta y presiona Enter"><button class="btn" id="send">Enviar</button></div>
+   </div>
+   <div class="card scroll"><h3>📝 Registrar evento</h3>
+    <label>Tipo de evento *</label><select id="evT"><option>Experiencia / Reseña de visita</option><option>Consulta de tratamiento</option><option>Solicitud especial / Aromaterapia</option><option>Evento / Reserva grupal</option></select>
+    <label>Terapeuta / Área *</label><select id="evA"><option>Maya (Masajes)</option><option>Rosa (Faciales)</option><option>Moy (Rituales Zen)</option><option>Recepción y Spa</option></select>
+    <label>Detalle *</label><textarea id="evD" rows="3"></textarea><div class="err" id="evE">Escribe al menos 5 caracteres.</div>
+    <button class="btn" id="evB" style="margin-top:6px">Registrar con sello de tiempo</button>
+   </div>
+  </div>
+ </section>
+
+ <section class="view" id="espacio">
+  <div class="hero">
+   <div><div class="tag">RITUALES QUE TRANSFORMAN</div><h1 style="font-size:clamp(30px,5vw,50px)">Un espacio diseñado para ti</h1><p>Déjate envolver por la paz y armonía de Happy Warmi Spa. Salas insonorizadas, aceites esenciales puros y la calidez de nuestro equipo.</p><div class="row"><button class="btn" data-go="reserva">Conoce nuestro spa</button></div><p style="margin-top:10px"><b>Bienestar hoy, una mejor versión de ti.</b></p></div>
+   <div class="art" style="background:linear-gradient(145deg,#c9a24b,#a78bd6 55%,#5A4978)"><svg width="240" height="240" viewBox="0 0 32 32"><path d="M16 4c3 4 7 6 7 11s-4 8-7 8-7-3-7-8 4-7 7-11zm-9 14c3-1 5 0 6 2-2 1-5 1-6-2zm18 0c-3-1-5 0-6 2 2 1 5 1 6-2z" fill="#fff"/></svg><q>🪷</q></div>
+  </div>
+ </section>
+</main>
+<footer><span>© 2026 Happy Warmi Spa · Maya · Rosa · Moy</span><span>Armonía en cada detalle ♡</span><span id="net">● En línea</span></footer>
+<div id="toast"></div>
+
+<dialog id="dSearch"><h3>Buscar tratamiento</h3><input id="q" placeholder="masaje, facial, zen…"><div id="qr" style="margin-top:8px"></div><div class="row" style="justify-content:flex-end;margin-top:8px"><button class="btn alt" data-close>Cerrar</button></div></dialog>
+
+<dialog id="dConf"><h3>Confirmar tu reserva</h3><div id="sum" style="line-height:1.6"></div>
+ <label>Nombre completo * (solo letras)</label><input id="nom"><div class="err" id="eNom">Solo letras y espacios (mínimo 3 caracteres).</div>
+ <label>Teléfono / WhatsApp * (solo números, 7 a 15 dígitos)</label><input id="tel" inputmode="numeric"><div class="err" id="eTel">Solo números, entre 7 y 15 dígitos.</div>
+ <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn alt" data-close>Cancelar</button><button class="btn" id="ok">Confirmar y agendar</button></div></dialog>
+
+<dialog id="dDone"><h3>¡Cita confirmada con éxito!</h3><p id="gr"></p><div class="code" id="cd"></div><p id="offmsg" style="display:none;color:var(--mut)">📡 Guardada en modo offline en tu dispositivo.</p><div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn alt" id="verMis">Ver / Cancelar cita</button><button class="btn" data-close>Entendido</button></div></dialog>
+
+<dialog id="dMis"><h3>📋 Mis Citas</h3><div class="row" style="flex-wrap:nowrap"><input id="mq" placeholder="Código o teléfono"><button class="btn" id="mb">Buscar</button></div><div id="ml" style="margin-top:8px"></div><div class="row" style="justify-content:flex-end;margin-top:8px"><button class="btn alt" data-close>Cerrar</button></div></dialog>
+
+<dialog id="dCan"><h3>Cancelar cita</h3><p id="ci"></p><label>Motivo / justificación *</label><textarea id="mot" rows="3"></textarea><div class="err" id="eMot">Escribe una justificación válida (mínimo 5 caracteres).</div><div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn alt" data-close>Volver</button><button class="btn" id="cOk">Confirmar cancelación</button></div></dialog>
+
+<dialog id="dApp"><h3>App Happy Warmi &amp; Modo Offline</h3><p><b>iPhone / iPad (Safari):</b> Compartir → “Agregar a pantalla de inicio”.</p><p><b>Android / Chrome:</b> menú ⋮ → “Instalar aplicación”.</p><p><b>Sin internet:</b> tus citas se guardan en el dispositivo.</p><div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn" data-close>¡Entendido!</button></div></dialog>
+
+<dialog id="dLog"><h3>🔒 Acceso administrativo</h3><label>Usuario</label><input id="au" autocomplete="off"><label>Contraseña</label><input id="ap" type="password"><div class="err" id="eA">Usuario o contraseña incorrectos.</div><div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn alt" data-close>Cancelar</button><button class="btn" id="aOk">Ingresar</button></div></dialog>
+
+<dialog id="dAdm" class="wide"><h3>Panel Admin</h3><div class="stat" id="st"></div><div class="scroll" style="max-height:34dvh"><table id="tb"></table></div><h3 style="font-size:19px;margin-top:8px">Bitácora de eventos</h3><div class="scroll" style="max-height:18dvh"><table id="tl"></table></div><div class="row" style="justify-content:flex-end;margin-top:8px"><button class="btn alt" id="bExp">⬇ Respaldo JSON</button><button class="btn alt" data-close>Cerrar</button></div></dialog>
+
+<script>
+// ---- Base de datos sencilla (tablas: citas, eventos) en localStorage ----
+const mem={};
+const DB={
+ all(t){try{return JSON.parse(localStorage.getItem('hw_'+t)||'[]')}catch(e){return mem[t]||[]}},
+ save(t,a){try{localStorage.setItem('hw_'+t,JSON.stringify(a))}catch(e){mem[t]=a}},
+ add(t,r){const a=this.all(t);a.push(r);this.save(t,a)},
+ upd(t,id,f){const a=this.all(t);const r=a.find(x=>x.id===id);if(r){Object.assign(r,f);this.save(t,a)}}
+};
+const $=id=>document.getElementById(id), pad=n=>String(n).padStart(2,'0');
+const SV=[{n:'Masaje Relajante',i:'💆',m:60,p:280,d:'Libera tensiones musculares y conecta con la profunda tranquilidad.'},
+ {n:'Facial Asiático Glow',i:'✨',m:60,p:315,d:'Limpieza profunda, nutrición orgánica y rejuvenecimiento natural.'},
+ {n:'Ritual Zen Warmi',i:'🧘',m:90,p:420,d:'Armonización de chakras con cuencos tibetanos, aceites y piedras calientes.'},
+ {n:'Aromaterapia & Esencias',i:'🌸',m:60,p:280,d:'Equilibrio emocional con orquídeas aromáticas y lavanda silvestre.'}];
+const TH=[{n:'Maya',r:'Masajes',i:'👩🏽'},{n:'Rosa',r:'Faciales',i:'👩🏻'},{n:'Moy',r:'Rituales',i:'🧑🏽'}];
+const GR=[{n:1,t:'👤 1 Persona',s:'1 terapeuta'},{n:2,t:'👥 2 Personas (Dúo)',s:'2 terapeutas'},{n:3,t:'✨ 3 Personas',s:'Maya, Rosa y Moy'}];
+const HRS=[9,10,11,12,13,15,16,17,18], MES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const S={svc:0,n:1,ter:0,date:null,hour:null,step:1,cur:new Date(),pend:null};
+S.cur.setDate(1);
+const dstr=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2600)}
+function show(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id===v));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(v==='reserva')go(S.step)}
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+const open=id=>$(id).showModal();
+
+// Experiencias
+$('expGrid').innerHTML=SV.map((s,i)=>`<div class="card"><div class="ico">${s.i}</div><h3>${s.n}</h3><p style="color:var(--mut);flex:1">${s.d}</p><div class="price">${s.m} min · Bs ${s.p}</div><button class="btn" data-r="${i}">Reservar ahora</button></div>`).join('');
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{S.svc=+b.dataset.r;S.step=2;show('reserva');pickSvc()});
+
+// Reserva
+function pickSvc(){$('selSvc').innerHTML=SV.map((s,i)=>`<div class="card pick ${i===S.svc?'sel':''}" data-i="${i}"><div class="ico">${s.i}</div><b>${s.n}</b><span class="price">Bs ${s.p}</span></div>`).join('');
+ $('selSvc').querySelectorAll('.pick').forEach(c=>c.onclick=()=>{S.svc=+c.dataset.i;pickSvc()})}
+function pickGrp(){$('selN').innerHTML=GR.map(g=>`<div class="card pick ${g.n===S.n?'sel':''}" data-n="${g.n}"><b>${g.t}</b><small>${g.s}</small></div>`).join('');
+ $('selT').innerHTML=TH.map((t,i)=>`<div class="card pick ${S.n>1||i===S.ter?'sel':''}" data-t="${i}" style="${S.n>1?'opacity:.6':''}"><div class="ico">${t.i}</div><b>${t.n}</b><small>${t.r}</small></div>`).join('');
+ $('selN').querySelectorAll('.pick').forEach(c=>c.onclick=()=>{S.n=+c.dataset.n;S.hour=null;pickGrp()});
+ $('selT').querySelectorAll('.pick').forEach(c=>c.onclick=()=>{if(S.n===1){S.ter=+c.dataset.t;S.hour=null;pickGrp()}})}
+function go(n){S.step=n;[1,2,3].forEach(i=>{$('s'+i).classList.toggle('on',i===n);$('steps').children[i-1].classList.toggle('on',i<=n)});
+ $('back').style.visibility=n>1?'visible':'hidden';$('next').textContent=n<3?'Continuar':'Continuar con mi reserva';
+ if(n===1)pickSvc();if(n===2)pickGrp();if(n===3){drawCal();drawSlots()}upNext()}
+function upNext(){$('next').disabled=S.step===3&&(!S.date||S.hour===null)}
+$('back').onclick=()=>go(S.step-1);
+$('next').onclick=()=>{if(S.step<3)return go(S.step+1);openConf()};
+function drawCal(){const c=S.cur,y=c.getFullYear(),m=c.getMonth();$('mes').textContent=MES[m]+' '+y;
+ const off=(new Date(y,m,1).getDay()+6)%7,days=new Date(y,m+1,0).getDate(),t0=new Date();t0.setHours(0,0,0,0);
+ let h='LMMJVSD'.split('').map(d=>`<b>${d}</b>`).join('')+'<span></span>'.repeat(off);
+ for(let d=1;d<=days;d++){const dt=new Date(y,m,d),ds=dstr(dt),dis=dt<t0||dt.getDay()===0;h+=`<button ${dis?'disabled':''} class="${ds===S.date?'on':''}" data-d="${ds}">${d}</button>`}
+ $('cal').innerHTML=h;$('cal').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{S.date=b.dataset.d;S.hour=null;drawCal();drawSlots();upNext()})}
+$('pm').onclick=()=>{S.cur.setMonth(S.cur.getMonth()-1);drawCal()};$('nm').onclick=()=>{S.cur.setMonth(S.cur.getMonth()+1);drawCal()};
+$('hoy').onclick=()=>{const t=new Date();S.cur=new Date(t.getFullYear(),t.getMonth(),1);S.date=t.getDay()?dstr(t):null;S.hour=null;drawCal();drawSlots();upNext()};
+const busy=(d,h)=>DB.all('citas').filter(c=>c.fecha===d&&c.hora===h&&c.estado!=='Cancelada').flatMap(c=>c.ters);
+function freeTh(d,h){const b=busy(d,h);return TH.map(t=>t.n).filter(n=>!b.includes(n))}
+function drawSlots(){if(!S.date){$('slots').innerHTML='';return}$('fecha').textContent='📅 Fecha elegida: '+S.date.split('-').reverse().join('/');
+ const now=new Date(),today=dstr(now);
+ $('slots').innerHTML=HRS.map(h=>{const f=freeTh(S.date,h);let ok=f.length>=S.n&&(S.n>1||f.includes(TH[S.ter].n));if(S.date===today&&h<=now.getHours())ok=false;
+  return `<button ${ok?'':'disabled'} class="${h===S.hour?'on':''}" data-h="${h}">${pad(h)}:00</button>`}).join('');
+ $('slots').querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{S.hour=+b.dataset.h;drawSlots();upNext()})}
+function openConf(){const s=SV[S.svc];const t=S.n===1?TH[S.ter].n+' ('+TH[S.ter].r+')':freeTh(S.date,S.hour).slice(0,S.n).join(', ');
+ S.pend={ters:S.n===1?[TH[S.ter].n]:freeTh(S.date,S.hour).slice(0,S.n)};
+ $('sum').innerHTML=`Experiencia: <b>${s.n}</b><br>Personas: <b>${S.n}</b> · Duración: <b>${s.m} min</b><br>Inversión total: <b>Bs ${s.p*S.n}</b><br>Personal: <b>${esc(t)}</b><br>Fecha y hora: <b>${S.date.split('-').reverse().join('/')} – ${pad(S.hour)}:00 hrs</b>`;
+ $('nom').value=$('tel').value='';$('eNom').style.display=$('eTel').style.display='none';open('dConf')}
+$('ok').onclick=()=>{const n=$('nom').value.trim(),t=$('tel').value.trim();
+ const a=/^[A-Za-zÁÉÍÓÚáéíóúÑñÜü ]{3,}$/.test(n),b=/^\d{7,15}$/.test(t);$('eNom').style.display=a?'none':'block';$('eTel').style.display=b?'none':'block';if(!a||!b)return;
+ if(freeTh(S.date,S.hour).length<S.n){toast('Ese horario acaba de ocuparse');$('dConf').close();drawSlots();return}
+ const s=SV[S.svc],id='HWARMI-'+(10000+Math.floor(Math.random()*89999));
+ DB.add('citas',{id,nombre:n,tel:t,servicio:s.n,personas:S.n,total:s.p*S.n,ters:S.pend.ters,fecha:S.date,hora:S.hour,estado:'Confirmada',creada:new Date().toISOString(),offline:!navigator.onLine});
+ $('dConf').close();$('gr').innerHTML='Gracias <b>'+esc(n)+'</b> por elegir Happy Warmi Spa.';$('cd').textContent=id;$('offmsg').style.display=navigator.onLine?'none':'block';S.hour=null;drawSlots();upNext();open('dDone')};
+$('verMis').onclick=()=>{$('dDone').close();$('mq').value=$('cd').textContent;mis();open('dMis')};
+
+// Mis citas
+function mis(){const q=$('mq').value.trim().toUpperCase(),r=q?DB.all('citas').filter(c=>c.id===q||c.tel===q):[];
+ $('ml').innerHTML=r.length?r.map(c=>`<div class="card" style="margin-bottom:6px"><b>${esc(c.id)}</b> · ${esc(c.servicio)}<small>${c.fecha.split('-').reverse().join('/')} ${pad(c.hora)}:00 · ${esc(c.ters.join(', '))} · <b style="color:${c.estado==='Cancelada'?'var(--bad)':'var(--ok)'}">${c.estado}</b>${c.motivo?'<br>Motivo: '+esc(c.motivo):''}</small>${c.estado==='Confirmada'?`<button class="btn alt" data-c="${esc(c.id)}">Cancelar cita</button>`:''}</div>`).join(''):'<small>Escribe tu código o teléfono.</small>';
+ $('ml').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>askCancel(b.dataset.c))}
+$('bMis').onclick=()=>{$('ml').innerHTML='';open('dMis')};$('mb').onclick=mis;
+let cid=null;function askCancel(id){cid=id;const c=DB.all('citas').find(x=>x.id===id);$('ci').textContent=id+' · '+c.servicio+' · '+c.fecha.split('-').reverse().join('/')+' '+pad(c.hora)+':00';$('mot').value='';$('eMot').style.display='none';$('dMis').close();$('dAdm').close();open('dCan')}
+$('cOk').onclick=()=>{const m=$('mot').value.trim();if(m.length<5){$('eMot').style.display='block';return}
+ DB.upd('citas',cid,{estado:'Cancelada',motivo:m,cancelada:new Date().toISOString()});$('dCan').close();toast('Cita cancelada');drawSlots()};
+
+// Buscar
+$('bSearch').onclick=()=>{$('q').value='';sr();open('dSearch')};$('q').oninput=sr;
+function sr(){const q=$('q').value.toLowerCase(),r=SV.map((s,i)=>[s,i]).filter(([s])=>(s.n+s.d).toLowerCase().includes(q));
+ $('qr').innerHTML=r.map(([s,i])=>`<div class="card" style="margin-bottom:6px"><b>${s.i} ${s.n}</b><small>${s.m} min · Bs ${s.p}</small><button class="btn alt" data-s="${i}">Reservar</button></div>`).join('')||'<small>Sin resultados.</small>';
+ $('qr').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{S.svc=+b.dataset.s;S.step=2;$('dSearch').close();show('reserva');go(2)})}
+
+// Cosas del spa
+function msg(t){const d=document.createElement('div');d.textContent=t;$('msgs').appendChild(d);$('msgs').scrollTop=1e9}
+function sendChat(){const v=$('chat').value.trim();if(!v)return;msg('Tú: '+v);$('chat').value='';setTimeout(()=>msg('🌸 Rosa: ¡Gracias por tu consulta! Te respondemos enseguida.'),700)}
+$('send').onclick=sendChat;$('chat').onkeydown=e=>{if(e.key==='Enter')sendChat()};
+let lk=0;$('like').onclick=()=>{$('lk').textContent=++lk};
+document.querySelectorAll('[data-offer]').forEach(b=>b.onclick=()=>{toast('Oferta flash: '+b.dataset.offer);show('reserva')});
+$('evB').onclick=()=>{const d=$('evD').value.trim();if(d.length<5){$('evE').style.display='block';return}$('evE').style.display='none';
+ DB.add('eventos',{id:Date.now(),tipo:$('evT').value,area:$('evA').value,detalle:d,fecha:new Date().toISOString()});$('evD').value='';toast('Evento registrado con sello de tiempo')};
+
+// Admin (clave de ejemplo: admin / warmi2026; solo del lado del navegador)
+$('bAdmin').onclick=()=>{$('au').value=$('ap').value='';$('eA').style.display='none';open('dLog')};
+$('aOk').onclick=()=>{if($('au').value==='admin'&&$('ap').value==='warmi2026'){$('dLog').close();adm();open('dAdm')}else $('eA').style.display='block'};
+function adm(){const a=DB.all('citas'),ok=a.filter(c=>c.estado==='Confirmada');
+ $('st').innerHTML=[['Total',a.length],['Activas',ok.length],['Canceladas',a.length-ok.length],['Ingresos','Bs '+ok.reduce((s,c)=>s+c.total,0)]].map(x=>`<div><b>${x[1]}</b>${x[0]}</div>`).join('');
+ $('tb').innerHTML='<tr><th>Código</th><th>Cliente</th><th>Servicio</th><th>Fecha</th><th>Estado</th><th></th></tr>'+a.map(c=>`<tr><td>${esc(c.id)}</td><td>${esc(c.nombre)}<br><small>${esc(c.tel)}</small></td><td>${esc(c.servicio)} ×${c.personas}</td><td>${c.fecha} ${pad(c.hora)}:00</td><td>${c.estado}</td><td>${c.estado==='Confirmada'?`<button class="ib" data-c="${esc(c.id)}">✕</button>`:''}</td></tr>`).join('');
+ $('tl').innerHTML=DB.all('eventos').slice(-20).reverse().map(e=>`<tr><td>${new Date(e.fecha).toLocaleString('es-BO')}</td><td>${esc(e.tipo)} · ${esc(e.area)}</td><td>${esc(e.detalle)}</td></tr>`).join('')||'<tr><td>Sin eventos.</td></tr>';
+ $('tb').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>askCancel(b.dataset.c))}
+
+// Tema, app y conexión
+const root=document.documentElement;try{const t=localStorage.getItem('hw_theme');if(t)root.dataset.theme=t}catch(e){}
+$('bTheme').onclick=()=>{const dark=getComputedStyle(root).getPropertyValue('--bg').trim()==='#181424';root.dataset.theme=dark?'light':'dark';try{localStorage.setItem('hw_theme',root.dataset.theme)}catch(e){}};
+// ---- PWA: instalación, almacenamiento persistente, respaldo, sincronización y service worker ----
+let dip=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e});
+addEventListener('appinstalled',()=>{dip=null;toast('App instalada')});
+$('bApp').onclick=async()=>{if(dip){dip.prompt();await dip.userChoice;dip=null}else open('dApp')};
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+$('bExp').onclick=()=>{const b=new Blob([JSON.stringify({citas:DB.all('citas'),eventos:DB.all('eventos')},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='happy-warmi-respaldo-'+dstr(new Date())+'.json';a.click()};
+// Sincronización opcional: pon aquí la URL de tu API para enviar las citas pendientes al volver la conexión
+const SYNC_URL='';
+async function sync(){if(!SYNC_URL||!navigator.onLine)return;for(const c of DB.all('citas').filter(x=>!x.sync)){try{const r=await fetch(SYNC_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(c)});if(r.ok)DB.upd('citas',c.id,{sync:true})}catch(e){break}}}
+addEventListener('online',sync);sync();
+if('serviceWorker' in navigator){addEventListener('load',()=>{const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)toast('Nueva versión lista: recarga la página')})})}
+function net(){const on=navigator.onLine;$('off').style.display=on?'none':'block';$('net').textContent=on?'● En línea':'● Modo offline listo'}
+addEventListener('online',net);addEventListener('offline',net);net();
+$('hoy').click();pickSvc();
+</script>
+</body>
+</html>

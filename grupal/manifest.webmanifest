@@ -1,0 +1,20 @@
+{
+  "name": "Happy Warmi Spa – Bienestar, Armonía & Rituales",
+  "short_name": "Happy Warmi",
+  "description": "Reserva masajes, faciales y rituales zen en Happy Warmi Spa.",
+  "lang": "es",
+  "start_url": "./index.html",
+  "scope": "./",
+  "id": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f3fb",
+  "theme_color": "#5A4978",
+  "categories": ["health", "lifestyle"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
